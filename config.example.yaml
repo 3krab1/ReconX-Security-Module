@@ -1,0 +1,42 @@
+# Security module — application configuration (copy to config.yaml).
+#
+#   cp config.example.yaml config.yaml
+#
+# config.yaml is optional and git-ignored; built-in defaults equal the
+# values you see here. Do NOT put secrets in this file — API keys for
+# tool data sources belong in .env (see .env.example) and are never
+# committed.
+
+# Scope guard policy (see docs in core/scope_guard.py):
+#   false (default) — a scan without a scope file needs an interactive
+#                     "Confirm you are authorized to scan <target> (y/n)"
+#                     prompt in the CLI, or a programmatic i_am_authorized.
+#   true            — personal / lab use: skip the prompt entirely.
+#                     Only for targets you own (e.g. 127.0.0.1).
+allow_any_target: false
+
+# Optional default scope file (domains / IPs / CIDRs, one per line,
+# '#' comments). When set here it is used when the CLI is not given
+# via the scope_file setting. Targets outside it are refused.
+scope_file: ""
+
+# Platform-level IP policy: deny_private_targets true refuses targets
+# that are private, loopback, link-local, multicast, or unspecified
+# (e.g. 127.0.0.1, 10.0.0.0/8) regardless of scope files or overrides.
+# Keep false for lab environments that scan local/internal targets.
+deny_private_targets: false
+
+# Wordlists used by content-discovery tools (ffuf/gobuster). Paths are
+# validated at scan time; a missing list is reported with clear guidance
+# instead of silently producing zero results.
+wordlists:
+  web_content: "/usr/share/seclists/Discovery/Web-Content/common.txt"
+
+# CORS origins allowed for the API (fullstack teammate in development).
+cors_origins:
+  - "http://localhost:5173"
+  - "http://localhost:3000"
+
+# Console verbosity: DEBUG | INFO | WARNING | ERROR.
+# The rotating log file logs/reconx.log is always DEBUG.
+log_level: INFO

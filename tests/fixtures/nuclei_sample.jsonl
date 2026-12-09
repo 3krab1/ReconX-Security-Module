@@ -1,0 +1,5 @@
+{"template-id":"http-missing-security-headers","info":{"name":"Missing Security Headers","severity":"info"},"matched-at":"http://127.0.0.1:8080/","extracted-results":["X-Frame-Options"]}
+{"template-id":"tech-detect","info":{"name":"Technology Detection","severity":"info"},"matched-at":"http://127.0.0.1:8080/","tags":["tech"]}
+{"template-id":"cve-2021-1234","info":{"name":"Example CVE","severity":"high"},"matched-at":"http://127.0.0.1:8080/api","extracted-results":["vuln"]}
+malformed line
+{"template-id":"info-disclosure","info":{"name":"Info Disclosure","severity":"medium"},"matched-at":"http://127.0.0.1:8080/secret"}

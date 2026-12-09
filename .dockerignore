@@ -1,0 +1,14 @@
+.git
+.gitignore
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+config.yaml
+.env
+logs
+reports
+results
+project.zip
+tests

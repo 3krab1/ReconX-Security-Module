@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<nmaprun scanner="nmap" args="nmap -sV -oX - -- 127.0.0.1" start="1" version="7.99">
+  <host starttime="1" endtime="2">
+    <status state="up" reason="syn-ack"/>
+    <address addr="127.0.0.1" addrtype="ipv4"/>
+    <hostnames>
+      <hostname name="localhost" type="PTR"/>
+    </hostnames>
+    <ports>
+      <port protocol="tcp" portid="22">
+        <state state="open" reason="syn-ack"/>
+        <service name="ssh" product="OpenSSH" version="9.0" extrainfo="protocol 2.0" tunnel="none">
+          <cpe>cpe:/a:openbsd:openssh:9.0</cpe>
+        </service>
+        <script id="ssh-hostkey" output="key"/>
+      </port>
+      <port protocol="tcp" portid="80">
+        <state state="closed" reason="reset"/>
+        <service name="http"/>
+      </port>
+      <port protocol="udp" portid="53">
+        <state state="filtered" reason="no-response"/>
+        <service name="domain"/>
+      </port>
+    </ports>
+    <os>
+      <osmatch name="Linux 5.x" accuracy="95"/>
+    </os>
+  </host>
+  <host starttime="1" endtime="2">
+    <status state="up" reason="syn-ack"/>
+    <address addr="10.0.0.2" addrtype="ipv4"/>
+    <ports>
+    </ports>
+  </host>
+</nmaprun>
